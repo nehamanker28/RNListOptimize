@@ -12,15 +12,15 @@ const [products,setProducts] = useState<Product[]>([])
 useEffect(()=>{
     const fetchProduct = async() =>{
         try{
-            mockApi.fetchProducts({category:route.name})
-            .then((res)=>setProducts(res.data))
-           
+            const res = await mockApi.fetchProducts({category:route.params.id})
+            setProducts(res.data)
         }
         catch{
             console.log("unable to fetchProducts")
         }
     }
-},[])
+    fetchProduct()
+},[route.params.id])
 const renderItem :ListRenderItem<Product> =({item})=>{
     return(
         <Text>{item.title}</Text>
