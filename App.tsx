@@ -63,7 +63,11 @@ export default function App() {
     <NavigationContainer>
       <Stack.Navigator initialRouteName='CategoryPage'>
         <Stack.Screen name="CategoryPage" component={CategoryPage} />
-        <Stack.Screen name="ProductList" component={ProductList} />
+        <Stack.Screen
+          name="ProductList"
+          component={ProductList}
+          options={({ route }) => ({ title: route.params.name })}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );
